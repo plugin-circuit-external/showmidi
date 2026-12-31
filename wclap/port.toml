@@ -1,0 +1,20 @@
+version = "1.0.4"
+title = "ShowMIDI"
+description = "Shows what MIDI comes in: notes, controllers, MPE and clock, as values or graphs"
+authors = ["Geert Bevin"]
+license = "GPL-3.0-or-later"
+state_only = true # the plugin has no parameters, natively neither
+
+[upstream]
+repository = "https://github.com/gbevin/ShowMIDI"
+commit = "f46fb7e2346dd2e3d9e0255222834e7c2cf6a8bf"
+changes = "Built for WebAssembly, with the editor as a separate web module that gets the MIDI from the processor. The settings follow a session loaded while the editor is open, and the tempo of MIDI clock is right."
+
+[[component]]
+name = "JetBrains Mono"
+kind = "font"
+license = "OFL-1.1"
+url = "https://github.com/JetBrains/JetBrainsMono"
+copyright = ["Copyright 2020 The JetBrains Mono Project Authors"]
+paths = ["Fonts"]
+notice = ["wclap/licenses/JetBrainsMono-OFL.txt"]

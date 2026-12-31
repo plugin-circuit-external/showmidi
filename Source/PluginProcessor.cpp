@@ -17,7 +17,9 @@
  */
 #include "PluginProcessor.h"
 
+#if ! SHOWMIDI_HEADLESS // the WebCLAP module: its editor is in the page
 #include "PluginEditor.h"
+#endif
 
 namespace showmidi
 {
@@ -89,6 +91,7 @@ namespace showmidi
     {
         ScopedNoDenormals noDenormals;
         
+#if ! SHOWMIDI_HEADLESS
         for (const MidiMessageMetadata metadata : midiMessages)
         {
             auto editor = (ShowMIDIPluginAudioProcessorEditor*)getActiveEditor();
@@ -97,6 +100,7 @@ namespace showmidi
                 editor->handleIncomingMidiMessage(metadata.getMessage());
             }
         }
+#endif
     }
     
     bool ShowMIDIPluginAudioProcessor::hasEditor() const
@@ -106,7 +110,11 @@ namespace showmidi
     
     AudioProcessorEditor* ShowMIDIPluginAudioProcessor::createEditor()
     {
+#if SHOWMIDI_HEADLESS
+        return nullptr;
+#else
         return new ShowMIDIPluginAudioProcessorEditor(this);
+#endif
     }
     
     void ShowMIDIPluginAudioProcessor::getStateInformation(MemoryBlock& destData)

@@ -30,7 +30,11 @@ namespace showmidi
 
     Theme Theme::getDefault()
     {
+#if SHOWMIDI_HEADLESS // no desktop to ask in the WebCLAP module
+        return THEME_DARK;
+#else
         return Desktop::getInstance().isDarkModeActive() ? THEME_DARK : THEME_LIGHT;
+#endif
     }
 
     int Theme::lineHeight()

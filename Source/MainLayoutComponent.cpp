@@ -215,7 +215,9 @@ namespace showmidi
             if (layoutType_ == MainLayoutType::layoutStandalone)
             {
                 // the window resizes first, laying out before that shows a frame of squeezed devices
+#if ! SHOWMIDI_EDITOR // the WebCLAP's page has no application window
                 SMApp.setWindowWidthForMainLayout(viewport_->getWidth());
+#endif
                 resized();
             }
             else
@@ -238,7 +240,9 @@ namespace showmidi
         {
             if (layoutType_ == MainLayoutType::layoutStandalone)
             {
+#if ! SHOWMIDI_EDITOR // the WebCLAP's page has no application window
                 SMApp.setWindowWidthForMainLayout(viewport_->getWidth());
+#endif
             }
         }
 

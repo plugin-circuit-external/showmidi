@@ -654,7 +654,15 @@ namespace showmidi
                     }
 
                     auto url = chooser.getURLResult();
+#if SHOWMIDI_EDITOR // the WebCLAP's page: a file in its own file system
+                    std::unique_ptr<InputStream> stream(url.getLocalFile().createInputStream());
+                    if (stream == nullptr)
+                    {
+                        return;
+                    }
+#else
                     std::unique_ptr<InputStream> stream(URLInputSource(url).createInputStream());
+#endif
                     auto content = stream->readEntireStreamAsString();
                     manager_->getSettings().getTheme().parseXml(content);
                     manager_->storeSettings();

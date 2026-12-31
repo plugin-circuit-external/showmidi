@@ -127,6 +127,9 @@ namespace showmidi
         
         void timerCallback() override
         {
+            // the host can load other settings while the editor is open
+            updateSettings();
+            
             if (sidebarType_ == SidebarType::sidebarExpandable && !expanded_ && owner_->isShowing())
             {
                 owner_->repaint(0, Y_ACTIVITY_COLLAPSED, COLLAPSED_WIDTH, ACTIVITY_DOT_SIZE * 2);
