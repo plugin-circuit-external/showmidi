@@ -1,6 +1,6 @@
 version = "1.0.4"
 title = "ShowMIDI"
-description = "Shows what MIDI comes in: notes, controllers, MPE and clock, as values or graphs"
+description = "Shows what MIDI comes in: notes, controllers, MPE and clock, as values or graphs. System exclusive messages are neither shown nor passed on to the next plugin"
 authors = ["Geert Bevin"]
 license = "GPL-3.0-or-later"
 state_only = true # the plugin has no parameters, natively neither

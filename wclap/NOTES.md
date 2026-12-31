@@ -7,12 +7,13 @@ Build: `scripts/build-port.sh ../showmidi` in `circuit-forge`. The original has 
 submodules are needed.
 
 This is the plugin, as the original's VST3, AU and CLAP: one column with the MIDI that the host sends, which also passes on to the next plugin.
+System exclusive messages are the exception: they are neither shown nor passed on, so the plugins behind this one don't get them.
 The application's list of MIDI devices isn't part of it.
 
 ## What works
 
-`check-port.sh` passes. Tried by script in the kit's test page, in Chromium, WebKit and Firefox: messages of every kind come out as they went
-in; notes, controllers, pressure, pitch bend, (N)RPN, MPE zones, song position, start, stop and the tempo of a MIDI clock are shown; both
+`check-port.sh` passes. Tried by script in the kit's test page, in Chromium, WebKit and Firefox: MIDI messages come out as they went
+in, except system exclusive; notes, controllers, pressure, pitch bend, (N)RPN, MPE zones, song position, start, stop and the tempo of a MIDI clock are shown; both
 views, pausing, resetting, every setting, the colours, loading, saving, random and default themes, resizing, sessions (also with a
 window of the editor open and with damaged ones), reopening, everything also while the host has paused the audio.
 
@@ -30,7 +31,8 @@ window of the editor open and with damaged ones), reopening, everything also whi
 
 ## What doesn't work
 
-- System exclusive: the kit passes neither to nor from the host.
+- System exclusive messages (such as patch dumps and tuning tables) are lost: this build takes only MIDI messages of up to three bytes from the
+  host and hands on only those. They aren't shown, and the plugins behind this one don't get them. The original shows them and passes them on.
 - Dropping a theme file on the window. "load" does the same.
 - The theme for new instances is always the dark one, the original follows the system. There are no settings outside of the session.
 
